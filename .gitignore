@@ -1,0 +1,22 @@
+# Dependências (Nunca envie a pasta node_modules, ela é muito pesada)
+node_modules/
+
+# Segurança (ESSENCIAL: Impede que suas senhas e chaves subam para o GitHub)
+.env
+.env.test
+.env.local
+
+# Logs (Arquivos de erro gerados pelo NPM)
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# Sistema (Arquivos inúteis criados pelo Windows ou Mac)
+.DS_Store
+Thumbs.db
+
+# Build/Dist (Se futuramente usarmos TypeScript)
+dist/
+build/s
