@@ -1,38 +1,27 @@
-import Fastfy from 'fastify';
+import Fastify from 'fastify';
 import dotenv from 'dotenv';
-import  fastfyPostgress from '@fastify/postgres';
+import fastifyPostgres from '@fastify/postgres';
+import fastifyJwt from '@fastify/jwt';
+import { userRoutes } from './routes/userRoutes.js';
 
 dotenv.config();
 
-const app = Fastify({
-  logger: true
-});
+const app = Fastify({ logger: true });
 
-app.register(fastfyPostgress, {
+app.register(fastifyPostgres, {
   connectionString: process.env.DATABASE_URL
 });
 
-app.get('/health', async (requestAnimationFrame, reply) => {
-  try {
-    const client = await app.pg.connect();
-    const { rows } = await client.query('SELECT now()');
-    client.release();
+app.register(fastifyJwt, {
+  secret: process.env.JWT_SECRET || 'secret-fallback'
+})
 
-    return {
-      status: 'OK',
-      database: 'Connected',
-      time: rows[0].now
-    };
-  } catch (err) {
-    app.log.error(err);
-    return reply.status(500).send({ status: 'Error', message: 'Database connection faild' })
-  }
-});
+// Registra as rotas de usuários
+app.register(userRoutes);
 
-const start  = async () => {
+const start = async () => {
   try {
     await app.listen({ port: 3000 });
-    console.log('🚀 Server running on http://localhost:3000');
   } catch (err) {
     app.log.error(err);
     process.exit(1);
