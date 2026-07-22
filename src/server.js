@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import fastifyPostgres from '@fastify/postgres';
 import fastifyJwt from '@fastify/jwt';
 import { userRoutes } from './routes/userRoutes.js';
+import { taskRoutes } from './routes/taskRoutes.js';
 
 dotenv.config();
 
@@ -16,8 +17,8 @@ app.register(fastifyJwt, {
   secret: process.env.JWT_SECRET || 'secret-fallback'
 })
 
-// Registra as rotas de usuários
 app.register(userRoutes);
+app.register(taskRoutes);
 
 const start = async () => {
   try {
